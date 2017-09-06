@@ -16,9 +16,14 @@
 Siehe auch: https://gitlab.bau-ha.us/weimarnetz/firmware/
 
 ```bash
-# apt-get install sudo git subversion build-essential libncurses5-dev zlib1g-dev \
+
+# Abhängigkeiten (für Debian/Ubuntu) 
+
+$ sudo apt-get install sudo git subversion build-essential libncurses5-dev zlib1g-dev \
     gawk unzip libxml-perl flex wget gawk libncurses5-dev gettext \ 
     quilt python libssl-dev rsync 
+
+# Repo Klonen
 
 $ git clone https://gitlab.bau-ha.us/weimarnetz/firmware/
 
@@ -38,4 +43,7 @@ $ git checkout lede-17.01
 
 # bauen 
 $ make TARGET=ar71xx -j$(nproc) 
+
+# Fertige Images sind in `firmware/firmwares/<version>/...`
 ```
+
