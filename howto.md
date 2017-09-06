@@ -9,5 +9,33 @@
 - [Meshkit](https://meshkit.weimarnetz.de) baut fertige Images mit der letzten stabilen Version. 
 - Das hier ist grad etwas wilder Westen. Ziel ist es langfristig die Konfiguration auf ein `.json` zu reduzieren, was idealerweise überall erzeugt, editiert und geladen werden kann. Der Weg ist steiniger als gedacht. 
 - ...aber erstmal ein Release mit luci was funktioniert. Der Unterbau sollte aber nur mit [ubus](https://wiki.openwrt.org/doc/techref/ubus) über rpcd laufen. Ein ausführliches Tutorial gibt es [hier](https://wiki.onion.io/Tutorials/Contents#introduction-to-openwrt). 
+- Idee: Berliner Firmware für Weimar anzupassen. 
 
 ## Firmware bauen. 
+
+Siehe auch: https://gitlab.bau-ha.us/weimarnetz/firmware/
+
+```bash
+# apt-get install sudo git subversion build-essential libncurses5-dev zlib1g-dev \
+    gawk unzip libxml-perl flex wget gawk libncurses5-dev gettext \ 
+    quilt python libssl-dev rsync 
+
+$ git clone https://gitlab.bau-ha.us/weimarnetz/firmware/
+
+$ cd firmware 
+
+# Hier sind die wichtigsten Parameter: 
+
+$ cat config.mk
+..
+TARGET=ar71xx
+PACKAGES_LIST_DEFAULT=weimarnetz-next weimarnetz
+LEDE_SRC=git://git.lede-project.org/source.git
+LEDE_COMMIT=HEAD
+
+# wenn man den 17.01 branch haben will, andere feeds.conf etc.pp
+$ git checkout lede-17.01 
+
+# bauen 
+$ make TARGET=ar71xx -j$(nproc) 
+```
