@@ -18,12 +18,12 @@
  
 - Firmware Builder 
 - Packagefeed - https://gitlab.bau-ha.us/weimarnetz/packages/blob/master/utils/weimarnetz-ffwizard/Makefile
-    - weimarnetz 
-    - weimarnetz-next 
-    - luci-app-owm 
-    - luci-app-weimarnetz 
+    - weimarnetz-ffwizard - https://github.com/weimarnetz/weimarnetz/ - ffwizard-Branch
+    - weimarnetz-next - NextRelease-Branch 
+    - luci-app-owm - owm.lua
+    - luci-app-weimarnetz
     - vtun
-    - olsrd-arproaming - https://gitlab.bau-ha.us/weimarnetz/olsrd-arproaming
+    - olsrd-arproaming - https://gitlab.bau-ha.us/weimarnetz/olsrd-arproaming - kaputt, C. 
 
 
 ## Firmware bauen. 
