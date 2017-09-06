@@ -7,9 +7,24 @@
 ## Wie? Wo? Was? 
 
 - [Meshkit](https://meshkit.weimarnetz.de) baut fertige Images mit der letzten stabilen Version. 
+
+### Warum? 
+
 - Das hier ist grad etwas wilder Westen. Ziel ist es langfristig die Konfiguration auf ein `.json` zu reduzieren, was idealerweise überall erzeugt, editiert und geladen werden kann. Der Weg ist steiniger als gedacht. 
 - ...aber erstmal ein Release mit luci was funktioniert. Der Unterbau sollte aber nur mit [ubus](https://wiki.openwrt.org/doc/techref/ubus) über rpcd laufen. Ein ausführliches Tutorial gibt es [hier](https://wiki.onion.io/Tutorials/Contents#introduction-to-openwrt). 
 - Idee: Berliner Firmware für Weimar anzupassen. 
+
+### Was gehört dazu? 
+ 
+- Firmware Builder 
+- Packagefeed - https://gitlab.bau-ha.us/weimarnetz/packages/blob/master/utils/weimarnetz-ffwizard/Makefile
+    - weimarnetz 
+    - weimarnetz-next 
+    - luci-app-owm 
+    - luci-app-weimarnetz 
+    - vtun
+    - olsrd-arproaming - https://gitlab.bau-ha.us/weimarnetz/olsrd-arproaming
+
 
 ## Firmware bauen. 
 
