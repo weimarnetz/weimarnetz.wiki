@@ -1,4 +1,4 @@
-# Router von Hand aufsetzen
+# Firmware basteln und Router von Hand aufsetzen zu Fuss. 
 
 - Firmware wie? wo? was? 
 - Firmware bauen 
