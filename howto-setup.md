@@ -98,6 +98,8 @@ Das neue `apply_profile.code`.
 
 Die Idee ist möglichst viel über Uci-Variablen zu konfigurieren. Nutzt die OpenWRT/LEDE APIs für Uci Konfiguration in Shellscripten. 
 
+**Scripte in `/usr/lib/ffwizard.d` müssen [idempotent](https://de.wikipedia.org/wiki/Idempotenz) sein**. `ffwizard` mehrfach ausführen muss immer das gleiche Ergebnis, basierend auf der Konfiguration erzeugen. 
+
 #### Beispiel
 
 ```bash
@@ -165,6 +167,21 @@ Es genügt die Knontennummer in `/etc/config/ffwizard` unter `node.nodenumber` e
 
 Der Router ist dann über seine Weimarnetz-IP erreichbar und sollte auf dem LAN-Port bei einer erneuten DHCP-Anfrage die lokale Netzwerkadresse aus dem `10.63.0.0/16` Netz zurückgeben. 
 
+### Logfiles, dmesg, logread 
+
+- Scripte loggen mit `logger`
+
+```bash
+log() {
+	logger -s -t hotplug_05_netfilter-wan "$@"
+}  
+
+log "hi from the hotplug script!"
+```  
+
+- `logread` 16kbyte Buffer der letzten logs. Kurz: `logread -f` für Live logs. 
+
+-  Logbuffer erhöhren: `uci set system.@system[0].log_buffer_size=2048`
 
 
 ### IP-System 
