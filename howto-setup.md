@@ -67,7 +67,19 @@ Für uns relevant sind die Scripte in `/etc/uci-defaults` im `weimarnetz` Paket 
     - Setzt das Profil für Weimarnetz in `/etc/config/profiles`. Wird von luci-mod-freifunk genutzt. 
     - **Defaults** für API-Urls wie Registrator, OpenWifiMap
 
-## Wo ist die Konfiguration? 
+## Wie funktioniert der ffwizard? 
+
+Es gibt 2 Initscripte `/etc/init.d/ffwizard` und `/etc/init.d/ffwizard_autoconf` 
+
+
+- [ffwizard](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/etc/init.d/ffwizard
+) 
+    - procd Service Trigger für Änderungen an `/etc/config/ffwizard`  
+
+- [ffwizard_autoconf](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/etc/init.d/ffwizard_autoconf
+) 
+    - Fügt vorhandene Ethernet und Wifi-Interfaces zu `/etc/config/ffwizard` hinzu.  
+    - procd Service Trigger für Änderungen an `/etc/config/ffwizard`. 
 
 ## Wie funktioniert die Konfiguration? 
 
