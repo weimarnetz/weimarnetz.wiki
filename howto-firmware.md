@@ -37,6 +37,7 @@ Zusätzlich nutzen wir noch folgende Pakete von Luci und OpenWRT:
     - uhttpd - Webserver 
     - uhttpd-mod-ubus - ubus JSON-RPC Web-API. 
     - iw - Wireless Info. 
+    - [freifunk-common](https://github.com/openwrt/luci/tree/master/contrib/package/freifunk-common/files) - `neigh.sh`, `ffdzero`, OLSR-Watchdog Cronjob. 
 
 - Shaping mit sqm-scripts (tc + sched-cake)
     - kmod-sched-cake - [Intro](https://www.bufferbloat.net/projects/codel/wiki/Cake/)
