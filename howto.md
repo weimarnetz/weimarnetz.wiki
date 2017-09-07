@@ -88,3 +88,92 @@ src-git packages https://github.com/reponame/packages.git^commithash
 
     $ make clean && make -j$(nproc) 
 
+# LEDE `menuconfig` settings & Pakete ändern / hinzufügen / eigene Builds. 
+
+- Paketfeeds gibt es über `feeds.conf`
+    - weimarnetz/packages 
+    - openwrt/packages
+    - openwrt/luci 
+    - openwrt/routing 
+
+- Paket muss in der `.config` enthalten sein: 
+    - `configs/common.config` alles was nicht spezifisch für eine Plattform ist. 
+    - `configs/ar71xx.config` Flags für ar71xx 
+
+- Pakete können unter `packages` beliebig zusammengestellt werden. `weimarnetz` und `weimarnetz-next` sind nur 2 Paketlisten mit einen unterschiedlichen weimarnetz-Paket aus dem packages-Feed. 
+    
+## Beispiel 
+
+Baue die Wireguard-Pakete und kmods mit:  
+
+```
+# firmware/configs/common.config: 
+...
+CONFIG_PACKAGE_wireguard=m
+CONFIG_PACKAGE_wireguard-tools=m
+CONFIG_PACKAGE_kmod-wireguard=m
+...
+```
+
+In die Paketliste eintragen: 
+
+```
+# firmware/packages/weimarnetz.txt 
+-kmod-ppp
+-ppp
+-ppp-mod-pppoe
+-wpad-mini
+-wpad 
+-firewall
+
+# Defaults
+hostapd-mini
+kmod-ipt-nat
+
+# Common
+dnsmasq
+#iwinfo
+#libiwinfo-lua
+rpcd-mod-iwinfo
+rpcd
+
+# GUI-basics
+uhttpd
+uhttpd-mod-ubus
+luci-mod-admin-full
+luci-mod-freifunk
+luci-app-olsr
+luci-app-olsr-services
+luci-app-owm
+luci-app-owm-cmd
+luci-theme-bootstrap
+# GUI addon
+#luci-i18n-base-de
+#luci-i18n-base-en
+#luci-i18n-olsr-de
+#luci-i18n-olsr-en
+
+# OLSR
+olsrd
+olsrd-mod-arprefresh
+olsrd-mod-jsoninfo
+olsrd-mod-txtinfo
+olsrd-mod-nameservice
+olsrd-mod-watchdog
+olsrd-mod-dyn-gw
+
+# Weimarnetz
+weimarnetz-ffwizard
+#luci-app-weimarnetz
+#kmod-sched-cake
+#kmod-ifb
+#sqm-scripts
+iw
+
+# HERE! 
+# VPN
+kmod-wireguard
+wireguard
+# vtun 
+
+```
