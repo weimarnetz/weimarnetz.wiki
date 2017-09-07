@@ -74,6 +74,11 @@ Es gibt 2 Initscripte `/etc/init.d/ffwizard` und `/etc/init.d/ffwizard_autoconf`
 
 - [ffwizard](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/etc/init.d/ffwizard
 ) 
+    - Wenn `ffwizard.settings.enabled=1` startet `/usr/sbin/ffwizard` der alle Scripte der Reihe nach in `/usr/lib/ffwizard.d` ausführt. [Source](https://github.com/weimarnetz/weimarnetz/tree/ffwizard/files/usr/lib/ffwizard.d)
+    - Setzt wieder `ffwizard.settings.enabled=0` 
+    - **Läuft nur bei erstem Boot automatisch** 
+}
+
     - procd Service Trigger für Änderungen an `/etc/config/ffwizard`  
 
 - [ffwizard_autoconf](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/etc/init.d/ffwizard_autoconf
