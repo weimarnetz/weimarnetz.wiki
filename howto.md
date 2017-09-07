@@ -115,10 +115,16 @@ CONFIG_PACKAGE_kmod-wireguard=m
 ...
 ```
 
-In die Paketliste eintragen: 
+In eine neue oder alte Paketliste eintragen. 
+
+    # Images nur für neue Paketliste bauen
+    $ make PACKAGES_LIST_DEFAULT=wireguard -j$(nproc) 
 
 ```
-# firmware/packages/weimarnetz.txt 
+$ cd firmware/packages
+$ cp weimarnetz.txt wireguard.txt 
+$ cp weimarnetz_4MB.txt wireguard_4MB.txt 
+# firmware/packages/wireguard.txt 
 -kmod-ppp
 -ppp
 -ppp-mod-pppoe
