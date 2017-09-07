@@ -59,9 +59,13 @@ Für uns relevant sind die Scripte in `/etc/uci-defaults` im `weimarnetz` Paket 
 - [12-migrate-system](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/etc/uci-defaults/12-migrate-system.sh) 
     - Update-Funktion für alte Firmwares. Holt die Settings aus `/etc/config/system` und schreibt sie nach `/etc/config/ffwizard` 
     - Nutzt die UCI-Script API aus `/lib/functions.sh`. [Docs](https://wiki.openwrt.org/doc/devel/config-scripting).
-12-migrate-system.sh
-20-autoconf.sh
-30-freifunk.sh
+
+- [20-autoconf.sh](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/etc/uci-defaults/20-autoconf.sh) 
+    - **Aktiviert den ffwizard** durch setzen von 2 UCI-Variablen: `ffwizard.settings.firstboot=1` und `ffwizard.settings.enabled=1`
+
+- [30-freifunk.sh](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/etc/uci-defaults/30-freifunk.sh) 
+    - Setzt das Profil für Weimarnetz in `/etc/config/profiles`. Wird von luci-mod-freifunk genutzt. 
+    - **Defaults** für API-Urls wie Registrator, OpenWifiMap
 
 ## Wo ist die Konfiguration? 
 
