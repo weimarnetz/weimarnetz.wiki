@@ -44,9 +44,14 @@ owm
 ## Was passiert nach dem flashen? 
 
 
-
-[Ausführliches Tutorial zum OpenWRT/LEDE Boot Prozess](https://clockworkbird9.wordpress.com/2016/09/29/openwrtlede-system-boot-sequence/)
+[Ausführliches Tutorial zum OpenWRT/LEDE Boot Prozess] und der Eintrag im OpenWRT-Wiki:
+ (https://clockworkbird9.wordpress.com/2016/09/29/openwrtlede-system-boot-sequence/)
 [The Boot Process](https://wiki.openwrt.org/doc/techref/process.boot)
+
+### Firstboot und Konfiguration des Routers.  
+
+Für uns relevant sind die Scripte in `/etc/uci-defaults` im `weimarnetz` Paket ([Source])(https://github.com/weimarnetz/weimarnetz/tree/ffwizard/files/etc/uci-defaults) die beim **ersten** Boot ausgeführt werden und dann gelöscht werden. 
+
 
 ## Wo ist die Konfiguration? 
 
