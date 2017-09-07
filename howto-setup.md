@@ -212,7 +212,7 @@ Wird in `/usr/lib/ffwizard.d/10-network.sh` benutzt.
 - `/etc/config/wireless`
    - je 1xAP für je 2.4+5GHz - gleiche SSID
    - je 1xMesh für je 2.4+5GHz  
-
+   - Auch über `/etc/config/ffwizard` konfigurierbar. `vap=0` -> kein AP, nur Mesh-Interfaces.
 
 - `/etc/config/network` 
     - `vap` - Bridge über 2.4+5GHz WLAN - Access Point 
