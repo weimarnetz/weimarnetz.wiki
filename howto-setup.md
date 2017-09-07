@@ -69,6 +69,8 @@ Für uns relevant sind die Scripte in `/etc/uci-defaults` im `weimarnetz` Paket 
 
 ## Wie funktioniert der ffwizard? 
 
+### Boot 
+
 Es gibt 2 Initscripte `/etc/init.d/ffwizard` und `/etc/init.d/ffwizard_autoconf` 
 
 
@@ -77,14 +79,48 @@ Es gibt 2 Initscripte `/etc/init.d/ffwizard` und `/etc/init.d/ffwizard_autoconf`
     - Wenn `ffwizard.settings.enabled=1` startet `/usr/sbin/ffwizard` der alle Scripte der Reihe nach in `/usr/lib/ffwizard.d` ausführt. [Source](https://github.com/weimarnetz/weimarnetz/tree/ffwizard/files/usr/lib/ffwizard.d)
     - Setzt wieder `ffwizard.settings.enabled=0` 
     - **Läuft nur bei erstem Boot automatisch** 
-}
-
     - procd Service Trigger für Änderungen an `/etc/config/ffwizard`  
 
 - [ffwizard_autoconf](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/etc/init.d/ffwizard_autoconf
 ) 
     - Fügt vorhandene Ethernet und Wifi-Interfaces zu `/etc/config/ffwizard` hinzu.  
     - procd Service Trigger für Änderungen an `/etc/config/ffwizard`. 
+
+### Scripte in `/usr/lib/ffwizard.d` 
+
+Das neue `apply_profile.code`. 
+
+Die Idee ist möglichst viel über Uci-Variablen zu konfigurieren. Nutzt die OpenWRT/LEDE APIs für Uci Konfiguration in Shellscripten. 
+
+#### Beispiel
+
+```
+config_load ffwizard 
+config_get hostname settings hostname "LEDE"
+config_get nodenumber settings nodenumber
+
+# Set lat lon
+config_get location settings location
+config_get latitude settings latitude
+config_get longitude settings longitude
+
+
+config_load system
+#Setup system hostname,timezone,location,latlon
+config_foreach setup_system system
+```
+ 
+
+[Docs](https://wiki.openwrt.org/doc/devel/config-scripting) für `/lib/functions.sh` 
+[Source](https://github.com/lede-project/source/blob/master/package/base-files/files/lib/functions/network.sh) für `network.sh` 
+
+
+- [10-system.sh](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/usr/lib/ffwizard.d/10-system.sh)
+   - 
+- [20-network.sh](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/usr/lib/ffwizard.d/20-network.sh)
+- [30-olsrd.ipv4.sh](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/usr/lib/ffwizard.d/30-olsrd.ipv4.sh)
+- [60-dhcp.sh](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/usr/lib/ffwizard.d/60-dhcp.sh)
+
 
 ## Wie funktioniert die Konfiguration? 
 
