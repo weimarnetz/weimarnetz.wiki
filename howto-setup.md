@@ -2,9 +2,17 @@
 
 Was passiert wenn das Image auf dem Router läuft? Wie kann ich den Router konfigurieren? Wie kann ich das eine UI umsetzen? 
 
+### Original Squashfs auf Router ansehen 
+
+Das Squashfs ist readonly und stark komprimiert. Auf dem freien Platz gibt es ein jffs2 wo z.B. vermerkt ist, dass etwas gelöscht wurde. Das jffs2 ist als overlay über das squashfs gemountet. 
+
+Das originale Squashfs ist unter `/rom` erreichbar. 
+
+    # ls /rom/etc/uci-defaults
+
 ### Image lokal mounten. 
 
-Das rootfs liegt in einem Squashfs-Image was man auch lokal mounten kann und ansehen kann:  
+Kein Router zur Hand? Das rootfs liegt in einem Squashfs-Image was man auch lokal mounten kann und ansehen kann:  
 
 ```bash
 $ pwd
