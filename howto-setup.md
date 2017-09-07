@@ -190,9 +190,22 @@ Der Router ist dann über seine Weimarnetz-IP erreichbar und sollte auf dem LAN-
 
 Wird in `/usr/lib/ffwizard.d/10-network.sh` benutzt. 
 
+### Hotplug-Scripte (Firewall, VPN, etc.pp). 
+
+[Source](https://github.com/weimarnetz/weimarnetz/tree/ffwizard/files/etc/hotplug.d/iface) 
+
+Scripte in `/etc/hotplug.d/iface` werden ausgeführt wenn ein Interface startet oder runterfährt. Praktisch z.B. wenn `wan` aktiv wird, weil jemand ein Netzwerkkabel eingesteckt hat. Dann startet `90-vpn` im master-Branch das VPN. 
+
+Firewall-Regeln werden so in `05-netfilter` ausgeführt, wenn das Interface auch verfügbar ist. 
 
 
 ### Registrator 
+
+[Source](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/usr/sbin/registrator) - WIP
+
+### VPN 
+
+[Source](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/lib/netifd/proto/vtun.sh) - netifd Proto - WIP
 
 ### System 
 
@@ -200,7 +213,7 @@ Wird in `/usr/lib/ffwizard.d/10-network.sh` benutzt.
 
 ### OLSR 
 
-### VPN 
+
 
 
 
