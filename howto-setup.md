@@ -15,27 +15,17 @@ $ mkdir /tmp/img
 $ sudo mount lede-snapshot-beta+lede-r4753-2f0a8558be-ar71xx-generic-root.squashfs /tmp/img
 $ ls /tmp/img/etc/uci-defaults | cat
 00_uhttpd_ubus
-03_network-switchX-migration
-03_network-vlan-migration
-04_led_migration
-09_fix-checksum
-09_fix-seama-header
+...
 10-ffwizard-defaults.sh
-10_migrate-shadow
+..
 11-migrate-meshwizard.sh
 11_migrate-sysctl
-12-migrate-system.sh
-12_network-generate-ula
-13_fix_group_user
+..
 20-autoconf.sh
-20_migrate-feeds
+...
 30-freifunk.sh
-30_luci-theme-bootstrap
-30_uboot-envtools
-40_luci-olsr
-50_luci-mod-admin-full
-freifunk
-odhcpd.defaults
+...
+freifunk 
 owm
 ```
 
@@ -66,6 +56,14 @@ Für uns relevant sind die Scripte in `/etc/uci-defaults` im `weimarnetz` Paket 
 - [30-freifunk.sh](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/etc/uci-defaults/30-freifunk.sh) 
     - Setzt das Profil für Weimarnetz in `/etc/config/profiles`. Wird von luci-mod-freifunk genutzt. 
     - **Defaults** für API-Urls wie Registrator, OpenWifiMap
+
+Aus den Paketen owm und Freifunk Common, kommen weitere `uci-defaults`-Scripte - eventuell noch weitere durch andere Pakete.  
+
+- owm
+    - setzt cronjob für OpenWifiMap 
+- freifunk-common 
+    - cronjob für olsr watchdog. 
+
 
 ## Wie funktioniert der ffwizard? 
 
