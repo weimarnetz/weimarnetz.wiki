@@ -1,4 +1,4 @@
-# Welcome to the weimarnetz wiki!
+# Welcome to the Weimarnetz wiki!
 
 Tutorial: 
 
