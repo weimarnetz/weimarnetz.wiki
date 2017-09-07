@@ -72,17 +72,17 @@ Package Repository clonen:
 
 feeds.conf im firmware-Verzeichnis: 
 ```
-    # Symlink für Pakete
-    src-link packages_weimar /home/user/weimarnetz/packages
+# Symlink für Pakete
+src-link packages_weimar /home/user/weimarnetz/packages
 
-    # Alternativ: lokale git Kopie wird genutzt für Pakete
-    src-git packages_weimar /home/user/weimarnetz/packages
-    # verweis zu einem git-repo 
-    src-git packages_weimar https://gitlab.bau-ha.us/weimarnetz/packages.git
+# Alternativ: lokale git Kopie wird genutzt für Pakete
+src-git packages_weimar /home/user/weimarnetz/packages
+# verweis zu einem git-repo 
+src-git packages_weimar https://gitlab.bau-ha.us/weimarnetz/packages.git
 
-    # Zusätzlich: Auswahl nach branch oder hash 
-    src-git packages https://github.com/reponame/packages.git;special_branch
-    src-git packages https://github.com/reponame/packages.git^commithash
+# Zusätzlich: Auswahl nach branch oder hash 
+src-git packages https://github.com/reponame/packages.git;special_branch
+src-git packages https://github.com/reponame/packages.git^commithash
 ```
 
 
