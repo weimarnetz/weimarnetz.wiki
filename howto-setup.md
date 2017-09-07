@@ -49,6 +49,19 @@ owm
 
 Für uns relevant sind die Scripte in `/etc/uci-defaults` im `weimarnetz` Paket ([Source](https://github.com/weimarnetz/weimarnetz/tree/ffwizard/files/etc/uci-defaults)) die beim **ersten** Boot ausgeführt werden und dann gelöscht werden. 
 
+- [10-ffwizard-defaults.sh](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/etc/uci-defaults/10-ffwizard-defaults.sh) 
+    - Importiert die Defaults für den ffwizard nach `/etc/config/ffwizard` 
+    - Vorhandene Einstellungen in `/etc/config/ffwizard` werden **nicht** überschrieben. 
+
+- [11-migrate-meshwizard.sh](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/etc/uci-defaults/11-migrate-meshwizard.sh)
+    - **No-Op** im Moment. Eventuell notwendig für Meshkit, da Einstellungen vom MeshKit in `/etc/config/meshwizard` stehen.
+
+- [12-migrate-system](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/etc/uci-defaults/12-migrate-system.sh) 
+    - Update-Funktion für alte Firmwares. Holt die Settings aus `/etc/config/system` und schreibt sie nach `/etc/config/ffwizard` 
+    - Nutzt die UCI-Script API aus `/lib/functions.sh`. [Docs](https://wiki.openwrt.org/doc/devel/config-scripting).
+12-migrate-system.sh
+20-autoconf.sh
+30-freifunk.sh
 
 ## Wo ist die Konfiguration? 
 
