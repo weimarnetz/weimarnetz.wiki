@@ -61,4 +61,23 @@ $ make TARGET=ar71xx -j$(nproc)
 
 # Fertige Images sind in `firmware/firmwares/<version>/...`
 ```
+## Lokale Änderungen einbauen 
+
+    git clone 
+
+- `feeds.conf` editieren und `packages_weimar` zur lokalen git-Arbeitskopie ändern: 
+
+```
+    # lokale Kopie wird genutzt für Pakete
+    src-git packages_weimar /home/user/packages
+    # verweis zu einem git-repo 
+    src-git packages_weimar https://gitlab.bau-ha.us/weimarnetz/packages.git
+
+    # Auswahl nach branch oder hash 
+    src-git packages https://github.com/reponame/packages.git;special_branch
+    src-git packages https://github.com/reponame/packages.git^commithash
+```
+Firmware neu bauen: 
+
+    $ make clean && make -j$(nproc) 
 
