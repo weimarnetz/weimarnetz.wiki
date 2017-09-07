@@ -127,7 +127,8 @@ config_get nodenumber settings nodenumber
 # /etc/config/system laden 
 config_load system
 
-# für jede section von system.system die Funktion setup_system() aufrufen. Sectionsname ist $1
+# für jede section von system.system die Funktion setup_system() aufrufen. 
+# Sectionsname ist $1
 config_foreach setup_system system
 ```
  
