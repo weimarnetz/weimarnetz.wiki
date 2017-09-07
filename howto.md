@@ -125,58 +125,7 @@ $ cd firmware/packages
 $ cp weimarnetz.txt wireguard.txt 
 $ cp weimarnetz_4MB.txt wireguard_4MB.txt 
 # firmware/packages/wireguard.txt 
--kmod-ppp
--ppp
--ppp-mod-pppoe
--wpad-mini
--wpad 
--firewall
-
-# Defaults
-hostapd-mini
-kmod-ipt-nat
-
-# Common
-dnsmasq
-#iwinfo
-#libiwinfo-lua
-rpcd-mod-iwinfo
-rpcd
-
-# GUI-basics
-uhttpd
-uhttpd-mod-ubus
-luci-mod-admin-full
-luci-mod-freifunk
-luci-app-olsr
-luci-app-olsr-services
-luci-app-owm
-luci-app-owm-cmd
-luci-theme-bootstrap
-# GUI addon
-#luci-i18n-base-de
-#luci-i18n-base-en
-#luci-i18n-olsr-de
-#luci-i18n-olsr-en
-
-# OLSR
-olsrd
-olsrd-mod-arprefresh
-olsrd-mod-jsoninfo
-olsrd-mod-txtinfo
-olsrd-mod-nameservice
-olsrd-mod-watchdog
-olsrd-mod-dyn-gw
-
-# Weimarnetz
-weimarnetz-ffwizard
-#luci-app-weimarnetz
-#kmod-sched-cake
-#kmod-ifb
-#sqm-scripts
-iw
-
-# HERE! 
+...
 # VPN
 kmod-wireguard
 wireguard
