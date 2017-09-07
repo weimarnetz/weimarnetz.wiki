@@ -94,19 +94,40 @@ Die Idee ist möglichst viel über Uci-Variablen zu konfigurieren. Nutzt die Ope
 
 #### Beispiel
 
-```
+```bash
+#!/bin/sh 
+
+. /lib/functions.sh 
+
+# callback funktion 
+setup_system() {
+   # die uci section um die es geht. 
+   local cfg="$1"
+
+   echo "...working on $cfg"
+}
+
+# uci variablen 
+#
+
+# lade /etc/config/ffwizard 
 config_load ffwizard 
+
+# Variable "$hostname" auf Attribut von ffwizard.settings.hostname setzen. 
+# Wenn leer ist die Variable nicht gesetzt. "LEDE" ist der Default-Wert. 
 config_get hostname settings hostname "LEDE"
+
+
+# Analog für $nodenumber 
 config_get nodenumber settings nodenumber
 
-# Set lat lon
-config_get location settings location
-config_get latitude settings latitude
-config_get longitude settings longitude
+# callbacks 
+#
 
-
+# /etc/config/system laden 
 config_load system
-#Setup system hostname,timezone,location,latlon
+
+# für jede section von system.system die Funktion setup_system() aufrufen. Sectionsname ist $1
 config_foreach setup_system system
 ```
  
@@ -116,10 +137,13 @@ config_foreach setup_system system
 
 
 - [10-system.sh](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/usr/lib/ffwizard.d/10-system.sh)
-   - 
+   - Hostname, sysctl, Zeitzone etc.pp 
 - [20-network.sh](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/usr/lib/ffwizard.d/20-network.sh)
+   - IP-Konfiguration, WLAN, Interfaces 
 - [30-olsrd.ipv4.sh](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/usr/lib/ffwizard.d/30-olsrd.ipv4.sh)
+   - OLSRv4 
 - [60-dhcp.sh](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/usr/lib/ffwizard.d/60-dhcp.sh)
+   - dnsmasq, hosts-Files, DNS. 
 
 
 ## Wie funktioniert die Konfiguration? 
