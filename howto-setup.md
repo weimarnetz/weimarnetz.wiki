@@ -131,7 +131,7 @@ config_foreach setup_system system
 ```
  
 
-[Docs](https://wiki.openwrt.org/doc/devel/config-scripting) für `/lib/functions.sh` 
+[Docs](https://wiki.openwrt.org/doc/devel/config-scripting) für `/lib/functions.sh`   
 [Source](https://github.com/lede-project/source/blob/master/package/base-files/files/lib/functions/network.sh) für `network.sh` 
 
 
@@ -146,6 +146,43 @@ config_foreach setup_system system
 
 
 ## Wie funktioniert die Konfiguration? 
+
+Der Router ist über die LAN-Ports auf 192.168.1.1 erreichbar und verteilt DHCP-Leases an Clients. 
+
+Es genügt die Knontennummer in `/etc/config/ffwizard` unter `node.nodenumber` einzutragen und `ffwizard` einzutippen für eine Konfiguration. 
+
+    # uci set ffwizard.node.nodenumber=123
+    # uci commit 
+    # ffwizard 
+
+Der Router ist dann über seine Weimarnetz-IP erreichbar und sollte auf dem LAN-Port bei einer erneuten DHCP-Anfrage die lokale Netzwerkadresse aus dem `10.63.0.0/16` Netz zurückgeben. 
+
+
+
+### IP-System 
+
+```bash 
+# . /usr/lib/weimarnetz/ipsystem.sh 
+# node2nets_json 123
+```
+
+```json
+{
+  "node_net": "10.63.123.1/26",
+  "wifi": "10.63.123.1/27",
+  "lan": "10.63.123.33/28",
+  "radio0_mesh": "10.63.123.48/32",
+  "radio1_mesh": "10.63.123.49/32",
+  "roaming_block": "100.64.0.1/10",
+  "roaming_net": "100.65.121.0/24",
+  "roaming_gw": "100.64.0.1",
+  "roaming_dhcp_offset": "96511"
+}
+```
+
+Wird in `/usr/lib/ffwizard.d/10-network.sh` benutzt. 
+
+
 
 ### Registrator 
 
