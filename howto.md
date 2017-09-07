@@ -63,16 +63,19 @@ $ make TARGET=ar71xx -j$(nproc)
 ```
 ## Lokale Änderungen einbauen 
 
-    $ git clone https://gitlab.bau-ha.us/weimarnetz/packages.git /home/user/freifunk/packages
+- Im firmware Verzeichnis `feeds.conf` editieren und `packages_weimar` zur lokalen git-Arbeitskopie ändern: 
 
-- `feeds.conf` editieren und `packages_weimar` zur lokalen git-Arbeitskopie ändern: 
+
+
+    $ git clone https://gitlab.bau-ha.us/weimarnetz/packages.git 
+
 
 ```
     # Symlink für Pakete
-    src-link packages_weimar /home/user/freifunk/packages
+    src-link packages_weimar /home/user/weimarnetz/packages
 
     # Alternativ: lokale git Kopie wird genutzt für Pakete
-    src-git packages_weimar /home/user/freifunk/packages
+    src-git packages_weimar /home/user/weimarnetz/packages
     # verweis zu einem git-repo 
     src-git packages_weimar https://gitlab.bau-ha.us/weimarnetz/packages.git
 
