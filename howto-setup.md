@@ -47,7 +47,7 @@ owm
 
 ### Firstboot und Konfiguration des Routers.  
 
-Für uns relevant sind die Scripte in `/etc/uci-defaults` im `weimarnetz` Paket ([Source])(https://github.com/weimarnetz/weimarnetz/tree/ffwizard/files/etc/uci-defaults) die beim **ersten** Boot ausgeführt werden und dann gelöscht werden. 
+Für uns relevant sind die Scripte in `/etc/uci-defaults` im `weimarnetz` Paket ([Source](https://github.com/weimarnetz/weimarnetz/tree/ffwizard/files/etc/uci-defaults)) die beim **ersten** Boot ausgeführt werden und dann gelöscht werden. 
 
 
 ## Wo ist die Konfiguration? 
