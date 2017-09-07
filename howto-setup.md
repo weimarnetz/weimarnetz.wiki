@@ -207,6 +207,21 @@ log "hi from the hotplug script!"
 
 Wird in `/usr/lib/ffwizard.d/10-network.sh` benutzt. 
 
+### Wireless + Interfaces 
+
+- `/etc/config/wireless`
+   - je 1xAP für je 2.4+5GHz - gleiche SSID
+   - je 1xMesh für je 2.4+5GHz  
+
+
+- `/etc/config/network` 
+    - `vap` - Bridge über 2.4+5GHz WLAN - Access Point 
+    - `radio_mesh0` - Mesh Network 2.4 / 5GHz 
+    - `radio_mesh1` - Mesh Network 2.4 / 5GHz 
+    - `vpn` - vtun Interface im Moment.
+
+
+
 ### Hotplug-Scripte (Firewall, VPN, etc.pp). 
 
 [Source](https://github.com/weimarnetz/weimarnetz/tree/ffwizard/files/etc/hotplug.d/iface) 
