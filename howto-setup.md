@@ -4,7 +4,7 @@ Was passiert wenn das Image auf dem Router läuft? Wie kann ich den Router konfi
 
 ### Image lokal mounten. 
 
-Das rootfs liegt in einem Squashfs-Image was man auch lokal mounten kann: 
+Das rootfs liegt in einem Squashfs-Image was man auch lokal mounten kann und ansehen kann:  
 
 ```bash
 $ pwd
@@ -43,6 +43,10 @@ owm
 
 ## Was passiert nach dem flashen? 
 
+
+
+[Ausführliches Tutorial zum OpenWRT/LEDE Boot Prozess](https://clockworkbird9.wordpress.com/2016/09/29/openwrtlede-system-boot-sequence/)
+[The Boot Process](https://wiki.openwrt.org/doc/techref/process.boot)
 
 ## Wo ist die Konfiguration? 
 
