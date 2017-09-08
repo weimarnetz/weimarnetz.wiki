@@ -1,5 +1,3 @@
-# Welcome to the Weimarnetz wiki!
-
 ![logo](https://wireless.subsignal.org/images/wirelesslogo_frei.png)
 
 - [Schnelleinstieg](http://wireless.subsignal.org/index.php?title=Schnelleinstieg)
