@@ -110,6 +110,7 @@ Die Idee ist möglichst viel über Uci-Variablen zu konfigurieren. Nutzt die Ope
 #### UCI Api 
 
 [Dokumentation für UCI](https://wiki.openwrt.org/doc/uci)
+
 [Configuration in Scripts](https://wiki.openwrt.org/doc/devel/config-scripting)
 
 ![](https://wiki.openwrt.org/_media/media/doc/howtos/uci_prg_named.png)
