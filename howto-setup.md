@@ -306,7 +306,9 @@ Firewall-Regeln werden so in `05-netfilter` ausgeführt, wenn das Interface auch
 
 ### Meshkit 
 
-Meshkit legt in `/etc/config/meshwizard` die Einstellungen ab: 
+Meshkit legt in `/etc/config/meshwizard` die Einstellungen ab. 
+
+- **Migrationsscript in `/etc/uci-defaults` um damit `/etc/config/ffwizard` zu konfigurieren fehlt**
 
 ```
 etc/config » cat meshwizard
