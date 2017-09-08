@@ -2,9 +2,9 @@
 
 ![logo](https://wireless.subsignal.org/images/wirelesslogo_frei.png)
 
-- http://wireless.subsignal.org/index.php?title=Schnelleinstieg
-- http://wireless.subsignal.org/index.php?title=Firmware-Installation
-- https://weimarnetz.de/mithelfen/
+- [Schnelleinstieg](http://wireless.subsignal.org/index.php?title=Schnelleinstieg)
+- [Firmware-Installation](http://wireless.subsignal.org/index.php?title=Firmware-Installation)
+- [Mithelfen](https://weimarnetz.de/mithelfen/)
 
 Tutorial zum Mitentwickeln: 
 
