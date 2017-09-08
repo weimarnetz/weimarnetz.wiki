@@ -109,6 +109,61 @@ Die Idee ist möglichst viel über Uci-Variablen zu konfigurieren. Nutzt die Ope
 
 #### Beispiel
 
+[Dokumentation für UCI](https://wiki.openwrt.org/doc/uci)
+
+![](https://wiki.openwrt.org/_media/media/doc/howtos/uci_prg_named.png)
+https://wiki.openwrt.org/_media/media/doc/howtos/uci_prg_unmaned_an.png
+
+```bash 
+#!/bin/sh
+
+. /lib/functions.sh 
+
+# wird für jede Konfigurationsektion aufgerufen
+config_cb() {
+    local type="$1"
+    local name="$2"
+    case "$type" in
+
+	profile) 
+                # wird für jede Option aufgerufen
+		option_cb() {						 
+			local option="$1" 
+			local value="$2" 
+			uci_set ffwizard settings "$option" "$value"
+		}
+		uci_remove system profile
+	;;
+	system)
+		option_cb() {
+			local option="$1"
+			local value="$2"
+                        # Hostname von system.system.hostname zu ffwizard.settings.hostname kopieren
+			[ "$option" = "hostname" ] && {
+				uci_set ffwizard settings hostname "$value"
+			}
+			[ "$option" = "latitude" -o "$option" = "longitude" -o "$option" = "location" ] && {
+				uci_set ffwizard settings "$option" "$value"
+			}
+		}
+		uci_remove system noswinstall 
+	;;
+        # clean up old sections. 
+	weblogin|monitoring|fwupdate|admin|vpn)  
+		uci_remove system "$type"
+	;;
+	*) 
+		option_cb() { return; }
+	;;
+	esac
+}
+
+config_load system
+
+uci_commit
+``` 
+
+
 ```bash
 #!/bin/sh 
 
@@ -146,7 +201,8 @@ config_load system
 # Sectionsname ist $1
 config_foreach setup_system system
 ```
- 
+
+Das ganze wird z.B. in `/etc/uci-defaults/12-migrate.system` [Source](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/etc/uci-defaults/12-migrate-system.sh) genutzt. Dort mit Pattern Matching ist es etwas lesbarer. 
 
 [Docs](https://wiki.openwrt.org/doc/devel/config-scripting) für `/lib/functions.sh`   
 [Source](https://github.com/lede-project/source/blob/master/package/base-files/files/lib/functions/network.sh) für `network.sh` 
