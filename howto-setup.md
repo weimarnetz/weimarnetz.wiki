@@ -107,14 +107,15 @@ Die Idee ist möglichst viel über Uci-Variablen zu konfigurieren. Nutzt die Ope
 
 **Scripte in `/usr/lib/ffwizard.d` müssen [idempotent](https://de.wikipedia.org/wiki/Idempotenz) sein**. `ffwizard` mehrfach ausführen muss immer das gleiche Ergebnis, basierend auf der Konfiguration erzeugen. 
 
-#### Beispiel
+#### UCI Api 
 
 [Dokumentation für UCI](https://wiki.openwrt.org/doc/uci)
+[Configuration in Scripts](https://wiki.openwrt.org/doc/devel/config-scripting)
 
 ![](https://wiki.openwrt.org/_media/media/doc/howtos/uci_prg_named.png)
 ![](https://wiki.openwrt.org/_media/media/doc/howtos/uci_prg_unmaned_an.png)
 
-Das ganze wird z.B. in `/etc/uci-defaults/12-migrate.system` [Source](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/etc/uci-defaults/12-migrate-system.sh) genutzt. Dort mit Pattern Matching ist es etwas lesbarer. Ist eine praktische API. 
+Ist ziemlich praktisch, wird z.B. in `/etc/uci-defaults/12-migrate.system` [Source](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/etc/uci-defaults/12-migrate-system.sh) genutzt. Dort mit Pattern Matching ist es etwas lesbarer. Ist eine praktische API. 
 
 ```bash 
 #!/bin/sh
