@@ -14,6 +14,7 @@ Implementierung:
     - `persist` option für uci? 
     - `mode` variable? 
 - Autoconfig wäre großartig. Wäre auch prinzipiell möglich - entsprechender Code ist im Berliner Repository. 
+- Sollte ein Knopf auf der Web-Oberfläche sein. 
 - Benötigt aber funktionierende Wireguard-Tunnelinfrastruktur inklusive Key-Exchange (bzw. besser automatischer Freischaltung neuer Public-Keys). 
 
 - Wenn das läuft wären das nur ein paar Zeilen Shellscript zur Einrichtung. 
