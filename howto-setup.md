@@ -1,8 +1,16 @@
 # Image auf dem Router
 
-Was passiert wenn das Image auf dem Router läuft? Wie kann ich den Router konfigurieren? Wie kann ich das eine UI umsetzen? 
+Wie bekomm ich das Image auf den Router? Was passiert wenn das Image auf dem Router läuft? Wie kann ich den Router konfigurieren? Wie kann ich selbst etwas ändern und hinzufügen. 
 
-### Original Squashfs auf Router ansehen 
+## Das Firmware-Image. 
+
+- Es gibt sysupgrade und factory Images. [Docs](https://wiki.openwrt.org/doc/techref/sysupgrade)
+   - sysupgrade, wenn bereits OpenWRT/LEDE läuft. Mit `sysupgrade -n` können vorhandene Einstellungen gelöscht werden. Einstellungen bleiben sonst erhalten. In `/lib/upgrade/keep.d/*` konfigurierbar. 
+   - factory, für das flashen von neuen Routern. TP-Link hat teilweise ein Problem mit zu langen Dateinamen. Dann einfach das Image unbennen vor dem flashen. 
+
+## Das Image erkunden 
+
+### squashfs Dateisystem mounten. 
 
 Das Squashfs ist readonly und stark komprimiert. Auf dem freien Platz gibt es ein jffs2 wo z.B. vermerkt ist, dass etwas gelöscht wurde. Das jffs2 ist als overlay über das squashfs gemountet. 
 
@@ -10,7 +18,6 @@ Das originale Squashfs ist unter `/rom` erreichbar.
 
     # ls /rom/etc/uci-defaults
 
-### Image lokal mounten. 
 
 Kein Router zur Hand? Das rootfs liegt in einem Squashfs-Image was man auch lokal mounten kann und ansehen kann:  
 
