@@ -304,7 +304,47 @@ Firewall-Regeln werden so in `05-netfilter` ausgeführt, wenn das Interface auch
 
 [Source](https://github.com/weimarnetz/weimarnetz/blob/ffwizard/files/lib/netifd/proto/vtun.sh) - netifd Proto - WIP
 
-### System 
+### Meshkit 
+
+Meshkit legt in `/etc/config/meshwizard` die Einstellungen ab: 
+
+```
+etc/config » cat meshwizard
+config system 'system'
+        option hostname 'meshkittest'
+        option conloglevel '8'
+        option cronloglevel '9'
+        option latitude '50.989530'
+        option longitude '11.338675'
+        option location 'Markstr. 18'
+
+config public 'community'
+        option name 'weimar'
+        option nodenumber '565'
+        option ipschema 'ffweimar'
+        option wifimode 'hybrid'
+
+config public 'contact'
+        option nickname ''
+        option name ''
+        list homepage ''
+        option mail ''
+        option phone ''
+        option note ''
+
+config core 'luci_main'
+        option mediaurlbase '/luci-static/bootstrap'
+
+config netconfig 'netconfig'
+
+config defaults 'ipv6'
+        option enabled '0'
+
+config general 'general'
+        option sharenet '0'
+        option localrestrict '0'
+```
+
 
 ### dnsmasq 
 
