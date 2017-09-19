@@ -263,6 +263,7 @@ log "hi from the hotplug script!"
   "lan": "10.63.123.33/28",
   "radio0_mesh": "10.63.123.48/32",
   "radio1_mesh": "10.63.123.49/32",
+  "vpn": "10.63.123.62/32",
   "roaming_block": "100.64.0.1/10",
   "roaming_net": "100.65.121.0/24",
   "roaming_gw": "100.64.0.1",
