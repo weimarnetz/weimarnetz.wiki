@@ -1,5 +1,25 @@
 # ARP-Roaming mit OLSR
 
+# Testen 
+
+- Plugin in Firmware integrieren
+    - `feeds.conf` anpassen - `packages_weimar` muss als erstes in der Liste stehen
+    - `configs/common.config` muss `CONFIG_PACKAGE_olsrd-mod-arproaming=m` haben
+    - `packages/weimarnetz.txt` braucht `olsrd-mod-arproaming` Eintrag 
+
+- In der Firmware: 
+    - `/etc/config/ffwizard` -> `option roaming 1` und nochmal `ffwizard` ausführen -> Plugin ist in OLSR config
+    - `/etc/config/olsrd` prüfen sowie die erstellte olsrd Konfigurationsdatei 
+
+# TODO 
+
+- nur `.ipk` bauen lassen -> normales LEDE nehmen, `packages_weimar` feed hinzufügen
+- Binärkompatibilität??? 
+- Eventuell olsr komplett updaten... 
+
+
+# Links
+
 - verbastelter Source: 
     - https://gitlab.bau-ha.us/weimarnetz/olsrd-arproaming
     - LEDE Paket: https://github.com/weimarnetz/packages/blob/master/routing/olsrd/Makefile 
