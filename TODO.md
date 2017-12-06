@@ -10,3 +10,4 @@
 - Links für die Neue Karte reparieren 
 - Firmware-UI
 - [[olsr-arproaming]]
+- mdns im ganzen Netz.
