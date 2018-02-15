@@ -12,4 +12,5 @@ vm's Reihenfolge
 vm's neu - fällt raus
 * ks
 * sj
+* ma
 
