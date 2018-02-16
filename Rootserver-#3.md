@@ -7,7 +7,7 @@ vm's im Voraus:
 vm's Reihenfolge
 * jabber
 * ufo Test: img zu zvol
-* sj
+* ab
 
 vm's neu - fällt raus
 * ks
