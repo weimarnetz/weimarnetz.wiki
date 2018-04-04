@@ -6,6 +6,7 @@ vm's im Voraus:
 
 vm's Reihenfolge
 * jabber
+* finde
 * ufo Test: img zu zvol
 * ab
 
