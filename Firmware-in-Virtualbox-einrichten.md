@@ -9,7 +9,9 @@ Das `openwrt-x86-64-combined-squashfs.vdi` Image auf die lokale Festplatte herun
 
 ![](images/vbox-1.png)
 
-## 
+## Jetzt das `.vdi` Image als Festplatte einbinden 
+
+Es erscheint noch ein weiteres Fenster wo man das `.vdi` Image als Festplatte einbinden kann. 
 
 ![](images/vbox-2.png)
 
