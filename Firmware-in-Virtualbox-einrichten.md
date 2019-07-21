@@ -15,7 +15,13 @@ Es erscheint noch ein weiteres Fenster wo man das `.vdi` Image als Festplatte ei
 
 ![](images/vbox-2.png)
 
+## Netzwerk-Konfigurieren 
+
+Das erste Netzwerk-Interface sollte ein Internes-Netzwerk oder ein Host-Only Netzwerk sein, das entspricht dem `lan` Netzwerk in OpenWrt was per default als `eth0` verfügbar ist. 
+
 ![](images/vbox-3.png)
+
+Das zweite Interface sollte als NAT-Konfiguriert werden und erscheint als `eth1` in der VM und wird per Default dort dem `wan` Interface zugeordnet. So sollte man nach dem Booten Internet-Zugriff haben. 
 
 ![](images/vbox-4.png)
 
