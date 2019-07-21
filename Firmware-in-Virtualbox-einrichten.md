@@ -47,6 +47,7 @@ PING ff02::1%vboxnet0(ff02::1%vboxnet0) 56 data bytes
 64 bytes from fe80::800:27ff:fe00:0%vboxnet0: icmp_seq=3 ttl=64 time=0.135 ms
 64 bytes from fe80::a00:27ff:fe4d:c300%vboxnet0: icmp_seq=3 ttl=64 time=0.851 ms (DUP!)
 ... 
+```
 
 Dann kann man sich direkt vom Host via SSH zur VM Verbinden: 
 
